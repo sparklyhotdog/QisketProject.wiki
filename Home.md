@@ -1,0 +1,3 @@
+Welcome to the QisketProject wiki!
+
+This package includes both ideal simulations and simulations with practical issues to model polarization entanglement distribution experiments. Both types of simulations use the Qiskit library, which is based on quantum circuits, to calculate the expected photon pair rate at different basis. The ideal simulations use the Qiskit Aer Simulator, which does not factor in noise. The simulations with practical issues use the Simulator class, which models various real-world factors in a fiber-based quantum network, including imperfect entanglement states from the photon source; optical loss, stray light, and dispersion in fibers; as well as dark counts and timing jitter in single photon detectors. 
