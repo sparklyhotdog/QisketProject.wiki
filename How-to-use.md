@@ -8,7 +8,7 @@ This script simulates photons in a user-defined state measured with a rotating p
 
 <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/circuit.png">
 
-The Qiskit QasmSimulator runs this circuit many times (the default number of shots is 1024) and returns the counts of each outcome, 0 or 1. This process is repeated while the rotation angle is set from 0 to $4\pi$. The simulation graphs the number of 0's with respect to the polarizer angle.
+The Qiskit Aer Simulator runs this circuit many times (the default number of shots is 1024) and returns the counts of each outcome, 0 or 1. This process is repeated while the rotation angle is set from 0 to $4\pi$. The simulation graphs the number of 0's with respect to the polarizer angle.
 
 Here are some sample outputs for the horizontal, vertical, diagonal, and left circular states.
 
@@ -21,7 +21,7 @@ This script simulates 2 qubits with 2 independent states measured through 2 rota
 
 <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/2_ind_qubit/circuit.png">
 
-The Qiskit QasmSimulator runs this circuit many times (the default number of shots is 1024) and returns the counts of each outcome (00, 01, 10, or 11). This process is repeated while the rotation angle is set from 0 to $4\pi$. The simulation graphs the counts of each outcome with respect to the polarizer angle.
+The Qiskit Aer Simulator runs this circuit many times (the default number of shots is 1024) and returns the counts of each outcome (00, 01, 10, or 11). This process is repeated while the rotation angle is set from 0 to $4\pi$. The simulation graphs the counts of each outcome with respect to the polarizer angle.
 
 Here are some sample outputs for various pairs of independent states.
 
@@ -31,9 +31,11 @@ Here are some sample outputs for various pairs of independent states.
 
 
 ## Entangled Qubits Rotation Protocol
-This simulation models a polarization entanglement distribution experiment that involves measuring pairs of entangled photons at different polarization basis states using two polarizers. The signal polarizer is kept in different settings (H, V, D, A) while the other polarizer is rotated from $0$ to $4 \pi$. Using the Qisket library, it creates a quantum circuit with a register of 2 qubits, each with an initialization gate to set the starting state, a rotation gate to simulate the rotating polarizer, and a measurement that measures the qubit and stores the result in a classical bit.
+This simulation models a polarization entanglement distribution experiment that involves measuring pairs of entangled photons at different polarization basis states using two polarizers. The signal polarizer is kept in different settings (H, V, D, A) while the other polarizer is rotated from $0$ to $4 \pi$. Using the Qisket library, it creates a quantum circuit with a register of 2 qubits and an initialization gate. Each qubit also has a rotation gate to simulate the rotating polarizer and a measurement that measures the qubit and stores the result in a classical bit.
 
 <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/entangled_qubits/circuit.png">
+
+For each of the 4 settings (H, V, D, A), the other polarizer is rotated with each step simulated by the Aer Simulator. The number of 00 outcomes is plotted with respect to the polarizer angle for each basis.
 
 This script can account for imperfect source states by representing the quantum state in the form of $\frac {\sqrt {2}}{2} (|00\rangle+e^ {\delta i}|11\rangle )$ with a small phase difference $\delta$. We can assess the quality of an entanglement state using the entanglement visibility of the distributed photons. Visibility is defined as $$v=\frac{I_{max}-I_{min}} {I_{max}+I_{min}} $$ For a near-perfect entangled source, the minimum counts is close to 0, which makes the visibility a little less than 1. For a less-perfect entangled source, the minimum counts are higher, which makes the visibility lower. This phase difference does not affect the visibility in the H/V basis but affects the visibility in the D/A basis. The visibility of the diagonal and anti-diagonal basis is lower than those of the horizontal and vertical.
 
@@ -44,7 +46,7 @@ This script can account for imperfect source states by representing the quantum 
 ## Animations
 
 ### Bloch Sphere Rotation Animation
-This script creates an animation for a quantum rotating in the Bloch sphere. It creates each frame using the Qutip library and a rotation matrix, and saves them in a folder called 'temp_animation_frames.' The quantum state is rotated around the cos(φ)x + sin(φ)y axis. Then, you can make the gif with ffmpeg in the shell. The default frame rate is 25 fps.
+This script creates an animation for a quantum rotating in the Bloch sphere around the cos(φ)x + sin(φ)y axis. It creates each frame using the Qutip library and a rotation matrix and saves them in a folder called 'temp_animation_frames.' Then, you can make the gif with ffmpeg in the shell. The default frame rate is 25 fps.
 
 Example shell command:
 
@@ -82,13 +84,17 @@ Upon running, this class generates 2 traces of pseudo timestamps for the signal 
             
 Starting out, each of these timestamps represent the time of arrival of a pair of entangled photons. The distance that each signal photon and the distance that each idler photon is often not be exactly the same, resulting in a time difference between the signal and idler timestamps. 
             
-For each entangled photon, there is a chance of not being detected. This optical loss accounts for source efficiency, transmission loss, loss in optical components, and detector efficiency. For each timestamp, there is a chance that it gets deleted.
+For each entangled photon, there is a chance of not being detected. This optical loss accounts for source efficiency, transmission loss, loss in optical components, and detector efficiency. The simulator rolls random numbers to determine which timestamps to delete.
         
-Dark counts from single photon detectors are similar to false positives, where a photon is counted without an incident photon. The simulation accounts for dark counts, as well as ambient light leaking into the optical fiber, by adding timestamps randomly throughout the total time interval.
+Dark counts from single photon detectors are similar to false positives, where a photon is counted without an incident photon. Ambient light from ceiling lights can leak into optical fibers and also increase the accidental levels. The simulation accounts for both dark counts and ambient light by adding timestamps randomly throughout the total time interval. However, the difference between dark counts and ambient light is that ambient light is affected by loss. Ambient light would not have the same loss rate as the original entangled photons, because they do not all come from the start of the optical cable. Those that are added in the middle would have a lower loss rate. But, this is difficult to model, so this Simulator uses the same loss rate for the entangled photons and ambient light.
         
 Jitter is an increased uncertainty in the arrival time of a detected photon event caused by the intrinsic electronic noise inside a single photon detector. The simulation uses a normal distribution, with the original timestamp as the mean and the given jitter full width at half maximum (FWHM), to numerically adjust the timestamp.
         
 A single photon detector goes inactive for a short amount of time after a photon detection event. This period of time is known as the detector dead time. The simulation visits each timestamp and deletes any timestamps within this window of time.
+
+<img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/misc/visualization_plots/time_tagger_plot.png" width=50%>
+
+See the Visualization Plots section for more information about generating time tagging visualization plots.
 
 ### Coincidence Counting
 In experiments, the exact time difference between the idler and signal would not be known. In the simulation, we can still calculate this time difference by computing a cross-correlation between the timestamp data sets. We test a range of time differences and look for the time difference with the highest number of coincidences within some coincidence interval. The resulting cross-correlation graph of coincidences versus time difference should have a peak at the actual time difference. The coincidences not at this peak are called accidentals; they are photons that are not actually entangled but just happened to arrive around the same time. The probability of this happening should be constant outside of the peak. From the coincidence and accidental counts, we can estimate the coincidences per second, accidentals per second, as well as the coincidence to accidental ration (CAR).
