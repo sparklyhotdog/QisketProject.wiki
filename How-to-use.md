@@ -56,7 +56,9 @@ Example shell command:
 
 # Simulators with Practical Issues
 These simulations with practical issues model various real-world factors in a fiber-based quantum network, which include imperfect entanglement states from the photon source, optical loss and dispersion in fibers, as well as dark counts and timing jitter in single photon detector. 
-    
+
+<img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/uml_diagram.png" width=50%>
+
 These simulations use a YAML configuration file to store the average count rate, total time, lag between the idler and signal, optical loss, dark count rate, dead time, jitter full width at half maximum, and coincidence interval. Various plotting scripts are also provided in this simulation package which helps to investigate how these factors affect the entanglement quality over different fiber lengths.
 
 Sample config file:
