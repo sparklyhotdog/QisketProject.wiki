@@ -17,6 +17,7 @@ This script can account for imperfect source states by representing the quantum 
 ## Animations
 
 ### Bloch Sphere Rotation Animation
+![](https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/bloch_sphere_rotation_animation/bloch_rotation.gif)
 
 ### Single Qubit Rotation Animation
 
