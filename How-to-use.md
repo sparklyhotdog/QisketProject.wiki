@@ -10,6 +10,8 @@ This script simulates photons in a user-defined state measured with a rotating p
 
 The Qiskit QasmSimulator runs this circuit many times (the default number of shots is 1024) and returns the counts of each outcome, 0 or 1. This process is repeated while the rotation angle is set from 0 to $4\pi$. The simulation graphs the number of 0's with respect to the polarizer angle.
 
+Here are some sample outputs for the horizontal, vertical, diagonal, and left circular states.
+
 <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/H_bloch.png" width=24.5%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/V_bloch.png" width=24.5%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/P_bloch.png" width=24.5%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/L_bloch.png" width=24.5%>
 <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/H_plot.png" width=24.5%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/V_plot.png" width=24.5%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/P_plot.png" width=24.5%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/L_plot.png" width=24.5%>
 
@@ -20,6 +22,8 @@ This script simulates 2 qubits with 2 independent states measured through 2 rota
 <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/2_ind_qubit/circuit.png">
 
 The Qiskit QasmSimulator runs this circuit many times (the default number of shots is 1024) and returns the counts of each outcome (00, 01, 10, or 11). This process is repeated while the rotation angle is set from 0 to $4\pi$. The simulation graphs the counts of each outcome with respect to the polarizer angle.
+
+Here are some sample outputs for various pairs of independent states.
 
 <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/2_ind_qubit/HH_plot.png" width=24.5%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/2_ind_qubit/HP_plot.png" width=24.5%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/2_ind_qubit/LH_plot.png" width=24.5%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/2_ind_qubit/LR_plot.png" width=24.5%>
 
