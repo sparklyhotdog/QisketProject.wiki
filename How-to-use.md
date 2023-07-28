@@ -6,6 +6,14 @@ These simulations were coded using Jupyter Notebooks for its easy in-line plotti
 ## Single Qubit Rotation
 This script simulates photons in a user-defined state measured with a rotating polarizer. It automatically normalizes the input state and displays the quantum state in LaTeX, as well on the Bloch Sphere. Using the Qisket library, it creates a quantum circuit with a register of 1 qubit, an initialization gate to set the starting state, a rotation gate to simulate the rotating polarizer, and a measurement that measures the qubit and stores the result in a classical bit. The Qiskit QasmSimulator runs this circuit many times (the default number of shots is 1024) and returns the counts of each outcome, 0 or 1. This process is repeated while the rotation angle is set from 0 to $4\pi$. The simulation graphs the number of 0's with respect to the polarizer angle.
 
+<img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/H_bloch.png" width="250"> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/V_bloch.png" width="250"> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/P_bloch.png" width="250"> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/L_bloch.png" width="250">
+
+<img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/H_plot.png" width="250"> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/V_plot.png" width="250"> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/P_plot.png" width="250"> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/L_plot.png" width="250">
+
+
+
+
+
 ## 2 Independent Qubits Rotation
 This script simulates 2 qubits with 2 independent states measured through 2 rotating polarizers. Similar to the single qubit rotation script, it automatically normalizes both input states and displays both quantum states in LaTeX, as well on the Bloch Sphere. Using the Qisket library, it creates a quantum circuit with a register of 2 qubits, each with an initialization gate to set the starting state, a rotation gate to simulate the rotating polarizer, and a measurement that measures the qubit and stores the result in a classical bit. The Qiskit QasmSimulator runs this circuit many times (the default number of shots is 1024) and returns the counts of each outcome (00, 01, 10, or 11). This process is repeated while the rotation angle is set from 0 to $4\pi$. The simulation graphs the counts of each outcome with respect to the polarizer angle.
 
