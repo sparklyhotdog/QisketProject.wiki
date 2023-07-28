@@ -17,6 +17,12 @@ This script can account for imperfect source states by representing the quantum 
 ## Animations
 
 ### Bloch Sphere Rotation Animation
+This script creates an animation for a quantum rotating in the Bloch sphere. It creates each frame using the Qutip library and a rotation matrix, and saves them in a folder called 'temp_animation_frames.' The quantum state is rotated around the cos(φ)x + sin(φ)y axis. Then, you can make the gif with ffmpeg in the shell. The default frame rate is 25 fps.
+
+Example shell command:
+
+`ffmpeg framerate 10 -i ideal_simulations/bloch_sphere_rotation_animation/temp_animation_frames/bloch_%d.png title.gif`
+
 ![](https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/bloch_sphere_rotation_animation/bloch_rotation.gif)
 
 ### Single Qubit Rotation Animation
@@ -25,6 +31,20 @@ This script can account for imperfect source states by representing the quantum 
 These simulations with practical issues model various real-world factors in a fiber-based quantum network, which include imperfect entanglement states from the photon source, optical loss and dispersion in fibers, as well as dark counts and timing jitter in single photon detector. 
     
 These simulations use a YAML configuration file to store the average count rate, total time, lag between the idler and signal, optical loss, dark count rate, dead time, jitter full width at half maximum, and coincidence interval. Various plotting scripts are also provided in this simulation package which helps to investigate how these factors affect the entanglement quality over different fiber lengths.
+
+Sample config file:
+```python
+lambd: 100000                   # average count rate (counts/second)
+total_time: 1                   # (seconds)
+delay: 0                        # delay between idler and signal (picoseconds)
+loss_signal: 0.1                # probability of not being detected for the signal photons
+loss_idler: 0.1                 # probability of not being detected for the idler photons
+dark_counts: 0                  # (counts/second)
+ambient_light: 0                # (counts/second)
+dead_time: 0                    # (picoseconds)
+jitter: 100                     # (picoseconds)
+coinc_interval: 1000            # (picoseconds)
+```
 
 ## The Simulator Class
 
@@ -44,4 +64,4 @@ A single photon detector goes inactive for a short amount of time after a photon
 ### Coincidence Counting
 In experiments, the exact time difference between the idler and signal would not be known. In the simulation, we can still calculate this time difference by computing a cross-correlation between the timestamp data sets. We test a range of time differences and look for the time difference with the highest number of coincidences within some coincidence interval. The resulting cross-correlation graph of coincidences versus time difference should have a peak at the actual time difference. The coincidences not at this peak are called accidentals; they are photons that are not actually entangled but just happened to arrive around the same time. The probability of this happening should be constant outside of the peak. From the coincidence and accidental counts, we can estimate the coincidences per second, accidentals per second, as well as the coincidence to accidental ration (CAR).
 
-![](https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/cross_correlation_plot.png)
+<img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/cross_correlation_plot.png" width="500">
