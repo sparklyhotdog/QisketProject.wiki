@@ -42,3 +42,5 @@ A single photon detector goes inactive for a short amount of time after a photon
 
 ### Coincidence Counting
 In experiments, the exact time difference between the idler and signal would not be known. In the simulation, we can still calculate this time difference by computing a cross-correlation between the timestamp data sets. We test a range of time differences and look for the time difference with the highest number of coincidences within some coincidence interval. The resulting cross-correlation graph of coincidences versus time difference should have a peak at the actual time difference. The coincidences not at this peak are called accidentals; they are photons that are not actually entangled but just happened to arrive around the same time. The probability of this happening should be constant outside of the peak. From the coincidence and accidental counts, we can estimate the coincidences per second, accidentals per second, as well as the coincidence to accidental ration (CAR).
+
+![](https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/cross_correlation_plot.png)
