@@ -8,7 +8,7 @@ This script simulates photons in a user-defined state measured with a rotating p
 
 <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/H_bloch.png" width=20%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/V_bloch.png" width=20%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/P_bloch.png" width=20%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/L_bloch.png" width=20%>
 
-<img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/H_plot.png" width="200"> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/V_plot.png" width="200"> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/P_plot.png" width="200"> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/L_plot.png" width="200">
+<img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/H_plot.png" width=20%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/V_plot.png" width=20%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/P_plot.png" width=20%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/L_plot.png" width=20%>
 
 
 
