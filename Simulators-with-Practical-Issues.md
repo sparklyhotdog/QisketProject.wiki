@@ -14,9 +14,9 @@ total_time: 1                   # (seconds)
 delay: 0                        # delay between idler and signal (picoseconds)
 loss_signal: 0.1                # probability of not being detected for the signal photons
 loss_idler: 0.1                 # probability of not being detected for the idler photons
-dark_counts: 0                  # (counts/second)
-ambient_light: 0                # (counts/second)
-dead_time: 0                    # (picoseconds)
+dark_counts: 1000               # (counts/second)
+ambient_light: 100              # (counts/second)
+dead_time: 100000               # (picoseconds)
 jitter: 100                     # (picoseconds)
 coinc_interval: 1000            # (picoseconds)
 ```
@@ -41,7 +41,7 @@ A single photon detector goes inactive for a short amount of time after a photon
 
 
 ## Coincidence Counting
-In experiments, the exact time difference between the idler and signal would not be known. In the simulation, we can still calculate this time difference by computing a cross-correlation between the timestamp data sets. The `cross_corr` method tests a range of time differences and looks for the time difference with the highest number of coincidences within some coincidence interval. The resulting cross-correlation graph of coincidences versus time difference should have a peak at the actual time difference. The coincidences not at this peak are called accidentals; they are photons that are not actually entangled but just happened to arrive around the same time. The probability of this happening should be constant outside of the peak. From the coincidence and accidental counts, `cross_corr` estimates the coincidences per second, accidentals per second, as well as the coincidence to accidental ration (CAR).
+In experiments, the exact time difference between the idler and signal would not be known. In the simulation, we can still calculate this time difference by computing a cross-correlation between the timestamp data sets. The `cross_corr` method tests a range of time differences and looks for the time difference with the highest number of coincidences within some coincidence interval. The resulting cross-correlation graph of coincidences versus time difference should have a peak at the actual time difference. The coincidences not at this peak are called accidentals; they are photons that are not actually a pair of entangled photons but ones that just happened to arrive around the same time. The probability of this happening should be constant outside of the peak. From the coincidence and accidental counts, `cross_corr` estimates the coincidences per second, accidentals per second, as well as the coincidence to accidental ration (CAR).
 
 The `plot_cross_corr` methods displays the cross-correlation graph and saves the figure if a path is provided.
 
@@ -152,7 +152,7 @@ a.plot_correlation('plots\\polarization_correlation.png', titl)
 
 <img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/polarization_correlation.png" width=50%>
 
-Note: The reason this graph is so much smoother than the graph from the ideal simulation even though it factors in practical issues is because the number of trials is much larger (100,000 vs 1,024 or 4,096).
+Note: The reason this graph is so much smoother than the graph from the ideal simulation even though it factors in practical issues is that the number of trials is much larger (100,000 vs 1,024 or 4,096).
 
 $~$
 # Plotting Scripts
