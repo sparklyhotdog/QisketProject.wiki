@@ -14,6 +14,7 @@ Here are some sample outputs for the horizontal, vertical, diagonal, and left ci
 <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/H_bloch.png" width=24.5%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/V_bloch.png" width=24.5%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/P_bloch.png" width=24.5%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/L_bloch.png" width=24.5%>
 <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/H_plot.png" width=24.5%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/V_plot.png" width=24.5%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/P_plot.png" width=24.5%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/single_qubit/L_plot.png" width=24.5%>
 
+$~$
 
 # 2 Independent Qubits Rotation
 This script simulates 2 qubits with 2 independent states measured through 2 rotating polarizers. Similar to the single qubit rotation script, it automatically normalizes both input states and displays both quantum states in LaTeX, as well on the Bloch Sphere. Using the Qisket library, it creates a quantum circuit with a register of 2 qubits, each with an initialization gate to set the starting state, a rotation gate to simulate the rotating polarizer, and a measurement that measures the qubit and stores the result in a classical bit. 
@@ -27,8 +28,7 @@ Here are some sample outputs for various pairs of independent states: $|H\rangle
 <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/2_ind_qubit/HH_plot.png" width=49%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/2_ind_qubit/HP_plot.png" width=49%> 
 <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/2_ind_qubit/LH_plot.png" width=49%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/2_ind_qubit/LR_plot.png" width=49%>
 
-
-
+$~$
 
 # Entangled Qubits Rotation Protocol
 This simulation models a polarization entanglement distribution experiment that involves measuring pairs of entangled photons at different polarization basis states using two polarizers. The signal polarizer is kept in different settings (H, V, D, A) while the other polarizer is rotated from $0$ to $4 \pi$. Using the Qisket library, it creates a quantum circuit with a register of 2 qubits and an initialization gate. Each qubit also has a rotation gate to simulate the rotating polarizer and a measurement that measures the qubit and stores the result in a classical bit.
@@ -43,11 +43,14 @@ Here are some sample outputs for the 4 maximally entangled two-qubit Bell states
 <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/entangled_qubits/polarization_correlation_phip.png" width=49%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/entangled_qubits/polarization_correlation_phim.png" width=49%> 
 <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/entangled_qubits/polarization_correlation_psip.png" width=49%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/entangled_qubits/polarization_correlation_psim.png" width=49%>
 
+$~$
+
+## Imperfect Source States
 This script can also account for imperfect source states by representing the quantum state in the form of $\frac {\sqrt {2}}{2} (|00\rangle+e^ {\delta i}|11\rangle )$ with a small phase difference $\delta$. We can assess the quality of an entanglement state using the entanglement visibility of the distributed photons. Visibility is defined as $$v=\frac{I_{max}-I_{min}} {I_{max}+I_{min}} $$ For a near-perfect entangled source, the minimum counts is close to 0, which makes the visibility a little less than 1. For a less-perfect entangled source, the minimum counts are higher, which makes the visibility lower. This phase difference does not affect the visibility in the H/V basis but affects the visibility in the D/A basis. The visibility of the diagonal and anti-diagonal basis is lower than those of the horizontal and vertical.
 
 <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/entangled_qubits/polarization_correlation_d%3D5.png" width=49%>
 
-
+$~$
 
 # Animations
 
