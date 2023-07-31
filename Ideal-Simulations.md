@@ -68,4 +68,7 @@ ffmpeg puts a yellow shadow around the Bloch sphere object when it creates the g
 $~$
 
 ## Single Qubit Rotation Animation
-This script has two parts: rotation_animation_load.py and rotation_animation_run.py. The graph of counts vs polarizer angle is plotted while the quantum state transitions from a horizontal state to a left circular state. rotation_animation_load.py generates the data and loads it into 2 pickled files, x_val and y_val. rotation_animation_run.py uses matplotlib.animation to create the animation. The animation is displayed in a new window and saved in a gif using Pillow.
+This script has two parts: rotation_animation_load.py and rotation_animation_run.py. The graph of counts vs polarizer angle is plotted while the quantum state transitions from a horizontal state to a left circular state. rotation_animation_load.py generates the data and loads it into 2 pickled files, x_val and y_val. rotation_animation_run.py uses matplotlib.animation to create the animation. The animation is displayed in a new window and saved in a gif using Pillow. The loading and running jobs are separated, because running the simulation on the spot would take too long.
+
+![](https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/single_qubit_rotation_animation/plot.gif)
+
