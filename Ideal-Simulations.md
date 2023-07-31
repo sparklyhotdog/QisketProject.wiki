@@ -55,12 +55,17 @@ $~$
 # Animations
 
 ## Bloch Sphere Rotation Animation
-This script creates an animation for a quantum rotating in the Bloch sphere around the cos(φ)x + sin(φ)y axis. It creates each frame using the Qutip library and a rotation matrix and saves them in a folder called 'temp_animation_frames.' Then, you can make the gif with ffmpeg in the shell. The default frame rate is 25 fps.
+This script creates an animation for a quantum state rotating in the Bloch sphere around the cos(φ)x + sin(φ)y axis. It creates each frame using the Qutip library and a rotation matrix and saves them in a folder called 'temp_animation_frames.' Then, you can make the gif with ffmpeg in the shell. The default frame rate is 25 fps. 
 
 Example shell command:
 
-`ffmpeg framerate 10 -i ideal_simulations/bloch_sphere_rotation_animation/temp_animation_frames/bloch_%d.png title.gif`
+`ffmpeg -i ideal_simulations/bloch_sphere_rotation_animation/temp_animation_frames/bloch_%d.png title.gif`
+
+ffmpeg puts a yellow shadow around the Bloch sphere object when it creates the gif. I haven't figured out how to remove it yet, but according to some Stack overflow posts, using a palette might fix this.
 
 ![](https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/bloch_sphere_rotation_animation/bloch_rotation.gif)
 
+$~$
+
 ## Single Qubit Rotation Animation
+This script has two parts: rotation_animation_load.py and rotation_animation_run.py. The graph of counts vs polarizer angle is plotted while the quantum state transitions from a horizontal state to a left circular state. rotation_animation_load.py generates the data and loads it into 2 pickled files, x_val and y_val. rotation_animation_run.py uses matplotlib.animation to create the animation. The animation is displayed in a new window and saved in a gif using Pillow.
