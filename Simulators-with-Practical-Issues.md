@@ -41,7 +41,7 @@ A single photon detector goes inactive for a short amount of time after a photon
 
 
 ## Coincidence Counting
-In experiments, the exact time difference between the idler and signal would not be known. In the simulation, we can still calculate this time difference by computing a cross-correlation between the timestamp data sets. The `cross_corr` method tests a range of time differences and looks for the time difference with the highest number of coincidences within some coincidence interval. The resulting cross-correlation graph of coincidences versus time difference should have a peak at the actual time difference. The coincidences not at this peak are called accidentals; they are photons that are not actually a pair of entangled photons but ones that just happened to arrive around the same time. The probability of this happening should be constant outside of the peak. From the coincidence and accidental counts, `cross_corr` estimates the coincidences per second, accidentals per second, as well as the coincidence to accidental ration (CAR).
+In experiments, the exact time difference between the idler and signal would not be known. In the simulation, we can still calculate this time difference by computing a cross-correlation between the timestamp data sets. The `cross_corr` method tests a range of time differences and looks for the time difference with the highest number of coincidences within some coincidence interval. The resulting cross-correlation graph of coincidences versus time difference should have a peak at the actual time difference. The coincidences not at this peak are called accidentals; they are photons that are not actually a pair of entangled photons but ones that just happened to arrive around the same time. The probability of this happening should be constant outside of the peak. From the coincidence and accidental counts, `cross_corr` estimates the coincidences per second, accidentals per second, as well as the coincidence to accidental ratio (CAR). For the CAR, the simulation takes the bin with the highest number of coincidences and divides that max value by the average bin value of the accidentals, which is calculated by taking the mean of an interval far away from the center where the peak is.
 
 The `plot_cross_corr` methods displays the cross-correlation graph and saves the figure if a path is provided.
 
@@ -76,11 +76,12 @@ The `modify_timestamps` static method takes in a set of time tags stored in text
 
 Sample YAML file:
 ```yaml
-loss_signal: 0.1
-loss_idler: 0.1
-dark_count_rate: 10000
-dead_time: 100000
-jitter_fwhm: 100
+loss_signal: 0.1                # probability of not being detected for the signal photons
+loss_idler: 0.1                 # probability of not being detected for the idler photons
+dark_counts: 10000              # (counts/second)
+ambient_light: 0                # (counts/second)
+dead_time: 100000               # (picoseconds)
+jitter: 100                     # (picoseconds)
 ```
 ### Example
 ```python
@@ -125,11 +126,11 @@ modify_timestamps(('timestamps_signal.txt', 'timestamps_idler.txt'), ('timestamp
 
 </td></tr> </table>
 
-The italicized ones are the deleted time tags, and the boldened ones are the added ones.
+Only the first few time tags were included. The italicized ones are the deleted time tags, and the boldened ones are the added ones.
 
 $~$
 # The Rotation Class
-This class simulates a polarization entanglement distribution experiment that involves measuring pairs of entangled photons at different polarization basis states using two polarizers. The signal polarizer is kept in different settings (H, V, D, A) while the other polarizer is rotated from 0 to 4π. The `run` method uses the Qiskit library to calculate the expected photon pair rate at the different bases and the Simulator class to account for optical loss, jitter, dark counts, and dead time.
+This class simulates a polarization entanglement distribution experiment that involves measuring pairs of entangled photons at different polarization basis states using two polarizers. The signal polarizer is kept in different settings (H, V, D, A) while the other polarizer is rotated from 0 to 4π. The `run` method uses the Qiskit library to calculate the expected photon pair rate at the different bases and the Simulator class to account for optical loss, jitter, dark counts, and dead time. `run` also uses the `alive_bar` progress bar. You'll need to add the `alive_progress` package, which you can find [here](https://pypi.org/project/alive-progress/).
 
 The `plot_correlation` method plots the polarization correlation graph for each of the 4 bases (H, V, D, A). If a path is provided, the figure is saved there. The default plot title is the entangled state. If a specific plot title is provided, the plot is titled that instead.
 
@@ -156,6 +157,20 @@ Note: The reason this graph is so much smoother than the graph from the ideal si
 
 $~$
 # Plotting Scripts
+These plotting scripts investigate how these practical factors, such as ambient light, dark counts, deadtime, jitter, and loss, affect the cross-correlation histograms, the coincidence to accidental ratio (CAR), and the visibility. Each plot is automatically saved with the parameters in the title. For example, a plot named 'λ=11000,𝜏=0,10s,l=0.1,dc=1000,al=0,dt=100000,j=100,ci=1000.png' corresponds with an average count rate of 11000 counts/s, a time delay of 0, an integration time of 10 seconds, a probability of a photon not being detected of 0.1, a dark count rate of 1000 counts/s, an ambient light rate of 0 counts/s, a dead time of 1000000 ps, a jitter FWHM of 100, and a coincidence interval of 1000. There is also an option to not save the figure and only display it.
+
+These plotting scripts use the `alive_bar` progress bar. You'll need to add the `alive_progress` package, which you can find [here](https://pypi.org/project/alive-progress/).
+
+
+## Cross-correlation histograms
+These plotting scripts plot semi-transparent cross-correlation histograms over top of each other. Since these graphs involve overlapping multi-colored histograms, I figured that the number of varying input values would be relatively low. So, the input is in the form of a list of values. There is an option to customize the colors.
+
+## Coincidence to accidental ratio (CAR)
+These plotting scripts plot the CAR versus each factor. There are parameters for the starting and stopping values and the number of points.
+
+## Visibility
+These plotting scripts plot the visibility versus each factor. There are parameters for the starting and stopping values and the number of points.
+
 
 $~$
 # Visualization Plots
