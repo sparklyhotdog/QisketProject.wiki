@@ -69,12 +69,45 @@ Coincidences per second: 80490.0
 
 Accidentals per second: 1636.0
 
-
 <img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/cross_correlation_plot.png" width=50%>
 
-# The Rotation Class
-This class simulates a polarization entanglement distribution experiment that involves measuring pairs of entangled photons at different polarization basis states using two polarizers.
+## Simulating an optical fiber extension
+The `modify_timestamps` static method takes in a set of time tags stored in text files and a YAML configuration file, and simulates extending the fiber cable by adding loss, jitter, dark counts/straylight, and dead time. It saves the resulting time tags in two new text files.
 
+Sample YAML file:
+```yaml
+loss_signal: 0.1
+loss_idler: 0.1
+dark_count_rate: 10000
+dead_time: 100000
+jitter_fwhm: 100
+```
+
+# The Rotation Class
+This class simulates a polarization entanglement distribution experiment that involves measuring pairs of entangled photons at different polarization basis states using two polarizers. The signal polarizer is kept in different settings (H, V, D, A) while the other polarizer is rotated from 0 to 4π. The `run` method uses the Qiskit library to calculate the expected photon pair rate at the different bases and the Simulator class to account for optical loss, jitter, dark counts, and dead time.
+
+The `plot_correlation` method plots the polarization correlation graph for each of the 4 bases (H, V, D, A). If a path is provided, the figure is saved there. The default plot title is the entangled state. If a specific plot title is provided, the plot is titled that instead.
+
+## Example
+```python
+# d is the phase difference
+d = .25
+state = (1 / math.sqrt(2), 0, 0, np.exp(1j * d) / math.sqrt(2))
+
+# the default title expands the complex number into floats
+# we set a custom title to keep it in its exponential form
+
+a = Rotation('config.yaml', state, rotations=50)
+a.run()
+print(a.visibility)
+titl = '$\\frac{\sqrt{2}}{2} |00\\rangle+e^{' + str(d) + 'i}|11\\rangle$'
+a.plot_correlation('plots\\polarization_correlation.png', titl)
+```
+[0.9931912809208915, 0.9690691135119136, 1.0, 0.967515342715599]
+
+<img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/polarization_correlation.png" width=50%>
+
+Note: The reason this graph is so much smoother than the graph from the ideal simulation even though it factors in practical issues is because the number of trials is much larger.
 
 # Plotting Scripts
 
