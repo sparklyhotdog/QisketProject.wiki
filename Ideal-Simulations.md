@@ -36,9 +36,11 @@ This simulation models a polarization entanglement distribution experiment that 
 
 For each of the 4 settings (H, V, D, A), the other polarizer is rotated with each step simulated by the Aer Simulator. The number of 00 outcomes is plotted with respect to the polarizer angle for each basis.
 
+<img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/entangled_qubits/polarization_correlation_d%3D0.png" width=49%>
+
 This script can account for imperfect source states by representing the quantum state in the form of $\frac {\sqrt {2}}{2} (|00\rangle+e^ {\delta i}|11\rangle )$ with a small phase difference $\delta$. We can assess the quality of an entanglement state using the entanglement visibility of the distributed photons. Visibility is defined as $$v=\frac{I_{max}-I_{min}} {I_{max}+I_{min}} $$ For a near-perfect entangled source, the minimum counts is close to 0, which makes the visibility a little less than 1. For a less-perfect entangled source, the minimum counts are higher, which makes the visibility lower. This phase difference does not affect the visibility in the H/V basis but affects the visibility in the D/A basis. The visibility of the diagonal and anti-diagonal basis is lower than those of the horizontal and vertical.
 
-<img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/entangled_qubits/polarization_correlation_d%3D0.png" width=49%> <img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/entangled_qubits/polarization_correlation_d%3D5.png" width=49%>
+<img src="https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/plots/entangled_qubits/polarization_correlation_d%3D5.png" width=49%>
 
 
 
