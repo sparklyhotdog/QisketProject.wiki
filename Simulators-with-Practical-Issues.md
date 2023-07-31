@@ -25,7 +25,7 @@ $~$
 # The Simulator Class
 
 ## Time Tagging
-The `generate_timestamps` method generates 2 traces of pseudo timestamps for the signal and idler. The timestamps are stored in `self.timestamps_signal `and `self.timestamps_idler`. If a pair of paths is provided, the timestamps are saved in text files there. 
+The `generate_timestamps` method generates 2 traces of pseudo timestamps for the signal and idler. The timestamps are stored in `self.timestamps_signal` and `self.timestamps_idler`. If a pair of paths is provided, the timestamps are saved in text files there. 
 
 The time differences follow an exponential distribution, thus the number of events occurring in a given interval of time follows a Poisson distribution. `time_tagger_poisson.py` in the misc directory confirms this with a Q–Q plot.
             
@@ -33,7 +33,7 @@ Starting out, each of these timestamps represent the time of arrival of a pair o
             
 For each entangled photon, there is a chance of not being detected. This optical loss accounts for source efficiency, transmission loss, loss in optical components, and detector efficiency. The simulator rolls random numbers to determine which timestamps to delete.
         
-Dark counts from single photon detectors are similar to false positives, where a photon is counted without an incident photon. Ambient light from ceiling lights can leak into optical fibers and also increase the accidental levels. The simulation accounts for both dark counts and ambient light by adding timestamps randomly throughout the total time interval. However, the difference between dark counts and ambient light is that ambient light is affected by loss. Ambient light would not have the same loss rate as the original entangled photons, because they do not all come from the start of the optical cable. Those that are added in the middle would have a lower loss rate. But, this is difficult to model, so this Simulator uses the same loss rate for the entangled photons and ambient light.
+Dark counts from single photon detectors are similar to false positives, where a photon is counted without an incident photon. Ambient light from ceiling lights can leak into optical fibers and also increase the accidental levels. The simulation accounts for both dark counts and ambient light by adding timestamps randomly throughout the total time interval. However, the difference between dark counts and ambient light is that ambient light is affected by loss. Since some ambient light is added somewhere in the middle, not only at the start, ambient light would not have the same loss rate as the original entangled photons, but this simulator uses the same loss rate for the entangled photons and ambient light.
         
 Jitter is an increased uncertainty in the arrival time of a detected photon event caused by the intrinsic electronic noise inside a single photon detector. The simulation uses a normal distribution, with the original timestamp as the mean and the given jitter full width at half maximum (FWHM), to numerically adjust the timestamp.
         
@@ -167,6 +167,19 @@ These plotting scripts plot semi-transparent cross-correlation histograms over t
 
 ## Coincidence to accidental ratio (CAR)
 These plotting scripts plot the CAR versus each factor. There are parameters for the starting and stopping values and the number of points.
+
+### CAR vs Loss
+
+The graphs have dark count rates of 0, 1,000, and 10,000 counts/second from left to right.
+
+With 0 dark counts, the CAR stays around the same, since the same fraction of coincidences and accidentals are lost. As the loss increases, the number of events recorded and the sample size for the accidentals decreases. As a result, the variance increases and causes the leftmost graph to widen.
+
+In the middle graph, with a dark count rate of 1,000 counts/second, CAR starts to decrease as the loss increases. Since dark counts are not impacted by loss and elevate the accidental level, as the loss increases, the coincidence rate decreases more than the accidental rate, which leads to the decrease of the CAR. The number of events recorded and the sample size for the accidentals still decreases, hence the graph still flares as the loss increases.
+
+In the rightmost graph, the x-axis is extended to 30 dB of optical loss. 
+
+<img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/car/car_vs_loss/%CE%BB%3D100000%2C%F0%9D%9C%8F%3D0%2C1s%2Cdc%3D0%2Cal%3D0%2Cdt%3D1000%2Cj%3D100%2Cci%3D1000.png" width=33%> <img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/car/car_vs_loss/%CE%BB%3D100000%2C%F0%9D%9C%8F%3D0%2C1s%2Cdc%3D1000%2Cal%3D0%2Cdt%3D1000%2Cj%3D100%2Cci%3D1000.png" width=33%> <img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/car/car_vs_loss/%CE%BB%3D100000%2C%F0%9D%9C%8F%3D0%2C1s%2Cdc%3D10000%2Cal%3D0%2Cdt%3D1000%2Cj%3D100%2Cci%3D1000.png" width=33%>
+
 
 ## Visibility
 These plotting scripts plot the visibility versus each factor. There are parameters for the starting and stopping values and the number of points.
