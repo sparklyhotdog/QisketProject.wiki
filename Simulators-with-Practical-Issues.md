@@ -82,7 +82,52 @@ dark_count_rate: 10000
 dead_time: 100000
 jitter_fwhm: 100
 ```
+### Example
+```python
+# input timestamps: 'timestamps_signal.txt' and 'timestamps_idler.txt'
+# output timestamps: 'timestamps_signal1.txt' and 'timestamps_idler1.txt'
+modify_timestamps(('timestamps_signal.txt', 'timestamps_idler.txt'), ('timestamps_signal1.txt', 'timestamps_idler1.txt'), 'config1.yaml')
+```
 
+<table>
+<tr><th> Signal </th><th>Idler</th></tr>
+<tr><td>
+
+| Input      | Output          |
+|------------|-----------------|
+| 3954156    | 3954145         |
+| 7496561    | 7496666         |
+| 10301215   | 10301185        |
+| 22280124   | **17357511**    |
+| 29524518   | 22280146        |
+| 34488458   | 29524553        |
+| _36351052_ | **33412152**    |
+| 51743599   | 34488432        |
+| 71384174   | 51743671        |
+| 79172657   | 71384116        |
+|            | 79172582        |
+
+</td><td>
+
+| Input      | Output         |
+|------------|----------------|
+| 3954156    | 3954216        |
+| 7496561    | **5607764**    |
+| 10301215   | 7496577        |
+| 22280124   | 10301202       |
+| 29524518   | **16336308**   |
+| 34488458   | 22280117       |
+| 36351052   | 29524510       |
+| _51743599_ | **33205499**   |
+| _71384174_ | 34488462       |
+| 79172657   | 36351005       |
+|            | 79172582       |
+
+</td></tr> </table>
+
+The italicized ones are the deleted time tags, and the boldened ones are the added ones.
+
+$~$
 # The Rotation Class
 This class simulates a polarization entanglement distribution experiment that involves measuring pairs of entangled photons at different polarization basis states using two polarizers. The signal polarizer is kept in different settings (H, V, D, A) while the other polarizer is rotated from 0 to 4π. The `run` method uses the Qiskit library to calculate the expected photon pair rate at the different bases and the Simulator class to account for optical loss, jitter, dark counts, and dead time.
 
@@ -107,10 +152,12 @@ a.plot_correlation('plots\\polarization_correlation.png', titl)
 
 <img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/polarization_correlation.png" width=50%>
 
-Note: The reason this graph is so much smoother than the graph from the ideal simulation even though it factors in practical issues is because the number of trials is much larger.
+Note: The reason this graph is so much smoother than the graph from the ideal simulation even though it factors in practical issues is because the number of trials is much larger (100,000 vs 1,024 or 4,096).
 
+$~$
 # Plotting Scripts
 
+$~$
 # Visualization Plots
 This script displays a plot showing the effects of loss, jitter, dark counts, and dead time. It generates a small number of timestamps with exaggerated parameters, and plots them in a makeshift stem plot, which is then displayed and saved in a png file.
 
