@@ -1,4 +1,3 @@
-# Ideal Simulations
 These ideal simulations use the Qiskit Aer Simulator "statevector" method option to model the polarization entanglement distribution experiments, which samples measurement outcomes from ideal circuits.
     
 These simulations were coded using Jupyter Notebooks for its easy in-line plotting. Qiskit has a Bloch sphere plotting tool and a Statevector class that can display its quantum state in LaTeX using IPython.display. I figured that Jupyter Notebooks would work better than Python files for these simulations to avoid having many Matplotlib windows open.
