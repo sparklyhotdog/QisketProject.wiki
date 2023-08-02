@@ -130,7 +130,7 @@ Only the first few time tags were included. The italicized ones are the deleted 
 
 $~$
 # The Rotation Class
-This class simulates a polarization entanglement distribution experiment that involves measuring pairs of entangled photons at different polarization basis states using two polarizers. The signal polarizer is kept in different settings (H, V, D, A) while the other polarizer is rotated from 0 to 4π. The `run` method uses the Qiskit library to calculate the expected photon pair rate at the different bases and the Simulator class to account for optical loss, jitter, dark counts, and dead time. `run` also uses the `alive_bar` progress bar. You'll need to add the `alive_progress` package, which you can find [here](https://pypi.org/project/alive-progress/).
+This class simulates a polarization entanglement distribution experiment that involves measuring pairs of entangled photons at different polarization basis states using two polarizers. The signal polarizer is kept in different settings (H, V, D, A) while the other polarizer is rotated from 0 to 2π. The `run` method uses the Qiskit library to calculate the expected photon pair rate at the different bases and the Simulator class to account for optical loss, jitter, dark counts, and dead time. `run` also uses the `alive_bar` progress bar. You'll need to add the `alive_progress` package, which you can find [here](https://pypi.org/project/alive-progress/).
 
 The `plot_correlation` method plots the polarization correlation graph for each of the 4 bases (H, V, D, A). If a path is provided, the figure is saved there. The default plot title is the entangled state. If a specific plot title is provided, the plot is titled that instead.
 
