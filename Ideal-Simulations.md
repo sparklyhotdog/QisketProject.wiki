@@ -61,7 +61,7 @@ Example shell command:
 
 `ffmpeg -i ideal_simulations/bloch_sphere_rotation_animation/temp_animation_frames/bloch_%d.png title.gif`
 
-ffmpeg puts a yellow shadow around the Bloch sphere object when it creates the gif. I haven't figured out how to remove it yet, but according to some Stack overflow posts, using a palette might fix this.
+`ffmpeg` has some color distortion when it creates the gif. You can see that yellow shadow around the Bloch sphere object and the not entirely white background. I haven't figured out how to remove it yet, but according to some Stack overflow posts, using a palette might fix this.
 
 ![](https://github.com/ays-2/QisketProject/blob/master/ideal_simulations/bloch_sphere_rotation_animation/bloch_rotation.gif)
 
