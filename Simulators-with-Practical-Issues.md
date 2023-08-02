@@ -182,7 +182,12 @@ In the rightmost graph, the x-axis is extended to 30 dB of optical loss.
 
 
 ## Visibility
-These plotting scripts plot the visibility versus each factor. There are parameters for the starting and stopping values and the number of points.
+These plotting scripts plot the visibility versus each factor. There are parameters for the starting and stopping values and the number of points. The plots for ambient light, dark counts, dead time, jitter, and loss, aren't that interesting. 
+
+### Visibility vs Phase Difference
+In the plot below, the diagonal and anti-diagonal graphs (orange and red) are right on top of each other. When there is a phase difference, the visibility in the diagonal and anti-diagonal bases is reduced. At $\Delta \phi = 0$ and $\pi$, the entangled states are maximally-entangled Bell states, $\phi^+ = \frac{1}{\sqrt{2}}\big(|00\rangle + |11\rangle \big)$ and $\phi^- = \frac{1}{\sqrt{2}}\big(|00\rangle - |11\rangle \big)$ respectively, so the visibility is nearly 1. At $\Delta \phi = \frac{1}{2}\pi$ and $\frac{3}{2}\pi$, the imaginary component is maximized, so the visibility is close to 0 for the diagonal and anti-diagonal bases.
+
+<img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/visibility/visibility_vs_phasediff/%CE%BB%3D11000%2C%F0%9D%9C%8F%3D0%2C10s%2Cl%3D0.1%2Cdc%3D1000%2Cal%3D0%2Cdt%3D100000%2Cj%3D100%2Cci%3D1000.png" width=50%>
 
 
 $~$
