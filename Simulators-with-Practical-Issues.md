@@ -173,6 +173,7 @@ These plotting scripts plot semi-transparent cross-correlation histograms over t
 
 ### $g^{(2)}$ vs Jitter
 <img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/g2/g2_vs_jitter/g2_vs_jitter.png" width=50%>
+
 There's an option to add the full width at half maximums for the cross-correlation histograms.
 
 ### $g^{(2)}$ vs Loss
