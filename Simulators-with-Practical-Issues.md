@@ -165,27 +165,52 @@ These plotting scripts use the `alive_bar` progress bar. You'll need to add the 
 ## Cross-correlation histograms
 These plotting scripts plot semi-transparent cross-correlation histograms over top of each other. Since these graphs involve overlapping multi-colored histograms, I figured that the number of varying input values would be relatively low. So, the input is in the form of a list of values. There is an option to customize the colors.
 
+### $g^{(2)}$ vs Dark Counts
+<img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/g2/g2_vs_darkcounts/%CE%BB%3D11000%2C%F0%9D%9C%8F%3D0%2C1s%2Cl%3D0.1%2Cal%3D0%2Cdt%3D1000%2Cj%3D100%2Cci%3D10000.png" width=50%>
+
+### $g^{(2)}$ vs Dead Time
+<img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/g2/g2_vs_deadtime/%CE%BB%3D100000%2C%F0%9D%9C%8F%3D0%2C1s%2Cl%3D0.0%2Cdc%3D0%2Cal%3D0%2Cj%3D100%2Cci%3D1000.png" width=50%>
+
+### $g^{(2)}$ vs Jitter
+<img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/g2/g2_vs_jitter/g2_vs_jitter.png" width=50%>
+There's an option to add the full width at half maximums for the cross-correlation histograms.
+
+### $g^{(2)}$ vs Loss
+<img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/g2/g2_vs_loss/%CE%BB%3D100000%2C%F0%9D%9C%8F%3D0%2C1s%2Cdc%3D1000%2Cal%3D0%2Cdt%3D1000%2Cj%3D100%2Cci%3D1000.png" width=50%>
+
+
 ## Coincidence to accidental ratio (CAR)
 These plotting scripts plot the CAR versus each factor. There are parameters for the starting and stopping values and the number of points.
 
+### CAR vs Ambient Light/Dark Counts
+<img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/car/car_vs_ambientlight/%CE%BB%3D100000%2C%F0%9D%9C%8F%3D0%2C1s%2Cl%3D0.1%2Cdc%3D0%2Cdt%3D0%2Cj%3D100%2Cci%3D1000.png" width=49%> <img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/car/car_vs_darkcounts/%CE%BB%3D100000%2C%F0%9D%9C%8F%3D0%2C1s%2Cl%3D0.1%2Cal%3D0%2Cdt%3D1000%2Cj%3D100%2Cci%3D1000.png" width=49%>
+
+### CAR vs Dead Time
+<img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/car/car_vs_deadtime/%CE%BB%3D100000%2C%F0%9D%9C%8F%3D0%2C1s%2Cl%3D0.1%2Cdc%3D5000%2Cal%3D0%2Cj%3D100%2Cci%3D1000.png" width=50%>
+
+### CAR vs Jitter
+<img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/car/car_vs_jitter/%CE%BB%3D100000%2C%F0%9D%9C%8F%3D0%2C1s%2Cl%3D0.1%2Cdc%3D1000%2Cal%3D0%2Cdt%3D1000%2Cci%3D1000.png" width=50%>
+
+
 ### CAR vs Loss
+There is an option to graph the theoretical curve. 
 
-The graphs have dark count rates of 0, 1,000, and 10,000 counts/second from left to right.
+$$CAR = \frac{C}{A} = \frac{C}{S_1 \cdot S_2 \cdot \tau} = \frac{C}{(O_1 + D_1)(O_2 + D_2)\tau}$$
+$$CAR(x) = \frac{C \cdot x}{(O_1 \cdot x + D_1)(O_2 + D_2)\tau}$$
+$$CAR(dB) = \frac{C \cdot 10^{-\frac{dB}{10}}}{(O_1 \cdot 10^{-\frac{dB}{10}} + D_1)(O_2 + D_2)\tau}$$
 
-With 0 dark counts, the CAR stays around the same, since the same fraction of coincidences and accidentals are lost. As the loss increases, the number of events recorded and the sample size for the accidentals decreases. As a result, the variance increases and causes the leftmost graph to widen.
+The simulation uses $\lambda$, the average count rate, for $C$, $O_1$, and $O_2$.
 
-In the middle graph, with a dark count rate of 1,000 counts/second, CAR starts to decrease as the loss increases. Since dark counts are not impacted by loss and elevate the accidental level, as the loss increases, the coincidence rate decreases more than the accidental rate, which leads to the decrease of the CAR. The number of events recorded and the sample size for the accidentals still decreases, hence the graph still flares as the loss increases.
+At a dark count rate of 5,000 counts/second, the CAR generally decreases as the loss increases. Since dark counts are not impacted by loss and elevate the accidental level, as the loss increases, the coincidence rate decreases more than the accidental rate, which leads to the decrease of the CAR. There is some flaring especially around 10 dB caused by the loss and smaller sample sizes. The gaps seen around the higher losses are because the accidental count returned zero and there was a dividing by zero issue.
 
-In the rightmost graph, the x-axis is extended to 30 dB of optical loss. 
-
-<img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/car/car_vs_loss/%CE%BB%3D100000%2C%F0%9D%9C%8F%3D0%2C1s%2Cdc%3D0%2Cal%3D0%2Cdt%3D1000%2Cj%3D100%2Cci%3D1000.png" width=33%> <img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/car/car_vs_loss/%CE%BB%3D100000%2C%F0%9D%9C%8F%3D0%2C1s%2Cdc%3D1000%2Cal%3D0%2Cdt%3D1000%2Cj%3D100%2Cci%3D1000.png" width=33%> <img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/car/car_vs_loss/%CE%BB%3D100000%2C%F0%9D%9C%8F%3D0%2C1s%2Cdc%3D10000%2Cal%3D0%2Cdt%3D1000%2Cj%3D100%2Cci%3D1000.png" width=33%>
+<img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/car/car_vs_loss/car_vs_loss.png" width=50%>
 
 
 ## Visibility
 These plotting scripts plot the visibility versus each factor. There are parameters for the starting and stopping values and the number of points. The plots for ambient light, dark counts, dead time, jitter, and loss, aren't that interesting. 
 
 ### Visibility vs Phase Difference
-In the plot below, the diagonal and anti-diagonal graphs (orange and red) are right on top of each other. When there is a phase difference, the visibility in the diagonal and anti-diagonal bases is reduced. At $\Delta \phi = 0$ and $\pi$, the entangled states are maximally-entangled Bell states, $\phi^+ = \frac{1}{\sqrt{2}}\big(|00\rangle + |11\rangle \big)$ and $\phi^- = \frac{1}{\sqrt{2}}\big(|00\rangle - |11\rangle \big)$ respectively, so the visibility is nearly 1. At $\Delta \phi = \frac{1}{2}\pi$ and $\frac{3}{2}\pi$, the imaginary component is maximized, so the visibility is close to 0 for the diagonal and anti-diagonal bases.
+In the plot below, the diagonal and anti-diagonal graphs (orange and red) are right on top of each other. When there is a phase difference, the visibility in the diagonal and anti-diagonal bases is reduced. At $\Delta \phi = 0$ and $\pi$, the entangled states are maximally-entangled Bell states, $\phi^+ = \frac{1}{\sqrt{2}}\big(|00\rangle + |11\rangle \big)$ and $\phi^- = \frac{1}{\sqrt{2}}\big(|00\rangle - |11\rangle \big)$ respectively, so the visibility is nearly 1. At $\Delta \phi = \frac{1}{2}\pi$ and $\frac{3}{2}\pi$, the imaginary component is maximized ($\frac{1}{\sqrt{2}}\big(|00\rangle + i|11\rangle \big)$ and $\frac{1}{\sqrt{2}}\big(|00\rangle - i|11\rangle \big)$), so the visibility is close to 0 for the diagonal and anti-diagonal bases.
 
 <img src="https://github.com/ays-2/QisketProject/blob/master/simulations_with_practical_issues/plots/visibility/visibility_vs_phasediff/%CE%BB%3D11000%2C%F0%9D%9C%8F%3D0%2C10s%2Cl%3D0.1%2Cdc%3D1000%2Cal%3D0%2Cdt%3D100000%2Cj%3D100%2Cci%3D1000.png" width=50%>
 
